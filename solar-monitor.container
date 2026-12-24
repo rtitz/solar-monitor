@@ -1,0 +1,27 @@
+[Unit]
+Description=Solar Monitor Service
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=localhost/solar-monitor:latest
+ContainerName=solar-monitor
+
+# Published Prometheus metrics port
+PublishPort=2112:2112
+
+# Environment variables
+Environment=TZ=Europe/Berlin
+
+# Persistent log storage
+Volume=/mnt/storage/app-data/solar-monitor:/app/log
+
+# Send container stdout/stderr directly to systemd journald
+LogDriver=journald
+
+[Service]
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
